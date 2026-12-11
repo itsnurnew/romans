@@ -63,6 +63,8 @@ export default function App(){
     {route.page==='product'&&<Product key={route.id} {...ctx} id={route.id}/>}
     {route.page==='story'&&<Story go={go}/>}
     {route.page==='contact'&&<Contact/>}
+    {route.page==='cart'&&<CartPage cart={cart} setCart={setCart} go={go}/>}
+    {route.page==='checkout'&&<CheckoutPage cart={cart} setCart={setCart} go={go}/>}
     <Footer go={go}/>
     <a className="wa-float" href="https://wa.me/8801711461528" target="_blank" rel="noreferrer" aria-label="WhatsApp">{I.wa}</a>
     {cartOpen&&<CartDrawer cart={cart} setCart={setCart} close={()=>setCartOpen(false)} go={go}/>}
@@ -337,12 +339,11 @@ function Contact(){
 
 function CartDrawer({cart,setCart,close,go}){
   const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0)
-  const [ordered,setOrdered]=useState(false)
+  const [giftOpen,setGiftOpen]=useState(false)
   return <div className="drawer-wrap" onClick={close}>
     <aside className="drawer" onClick={e=>e.stopPropagation()}>
-      <div className="drawer-head"><h3>Your Bag</h3><button className="icon-btn" onClick={close}>{I.x}</button></div>
-      {ordered?<div className="drawer-empty"><p className="lead">Thank you. Your order request has been received.</p><p className="muted">We will confirm by phone shortly. Cash on delivery available.</p></div>
-      :cart.length===0?<div className="drawer-empty"><p className="muted">Your bag is empty.</p><button className="btn-outline" onClick={()=>{close();go('shop')}}>EXPLORE COLLECTION</button></div>
+      <div className="drawer-head"><h3 className="drawer-title">YOUR BAG ({cart.length})</h3><button className="icon-btn" onClick={close}>{I.x}</button></div>
+      {cart.length===0?<div className="drawer-empty"><p className="muted">Your bag is empty.</p><button className="btn-outline" onClick={()=>{close();go('shop')}}>EXPLORE COLLECTION</button></div>
       :<><div className="drawer-items">{cart.map(i=><div key={i.key} className="drawer-item">
           <img src={i.img} alt={i.name}/>
           <div><strong>{i.name}</strong><span>{i.colour}</span><span>{fmt(i.price)}</span>
@@ -351,11 +352,98 @@ function CartDrawer({cart,setCart,close,go}){
           </div>
           <button className="remove" onClick={()=>setCart(cart.filter(x=>x.key!==i.key))}>Remove</button>
         </div>)}</div>
-        <div className="drawer-foot"><div className="subtotal"><span>Subtotal</span><strong>{fmt(subtotal)}</strong></div>
-          <p className="muted small">Delivery calculated at confirmation. Cash on delivery, bKash and Nagad accepted.</p>
-          <button className="btn-cognac full" onClick={()=>{setOrdered(true);setCart([])}}>CHECKOUT</button></div></>}
+        <div className="drawer-foot">
+          <button className="gift-toggle" onClick={()=>setGiftOpen(!giftOpen)}><span>ADD A GIFT NOTE</span><span>{giftOpen?'−':'+'}</span></button>
+          {giftOpen&&<textarea className="gift-note" rows="2" placeholder="Handwritten on a ROMANS card — complimentary."/>}
+          <div className="subtotal"><span>Subtotal</span><strong>{fmt(subtotal)}</strong></div>
+          <p className="muted small">Delivery is confirmed by our team when we call to verify your order.</p>
+          <button className="btn-dark full" onClick={()=>{close();go('checkout')}}>PROCEED TO CHECKOUT</button>
+          <div className="drawer-actions"><button className="btn-outline" onClick={()=>{close();go('cart')}}>VIEW BAG</button><button className="btn-outline" onClick={()=>{close();go('shop')}}>CONTINUE</button></div>
+          <p className="pay-line">COD · BKASH · NAGAD · VISA · MASTERCARD</p></div></>}
     </aside>
   </div>
+}
+
+function Qty({i,cart,setCart}){
+  return <div className="qty"><button aria-label="Decrease" onClick={()=>setCart(cart.map(x=>x.key===i.key?{...x,qty:Math.max(1,x.qty-1)}:x))}>−</button><em>{i.qty}</em>
+  <button aria-label="Increase" onClick={()=>setCart(cart.map(x=>x.key===i.key?{...x,qty:x.qty+1}:x))}>+</button></div>
+}
+
+function CartPage({cart,setCart,go}){
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0)
+  return <main className="section page-top">
+    <p className="eyebrow">YOUR BAG</p><h1 className="page-title">Shopping bag</h1>
+    {cart.length===0?<div className="empty-page"><p className="muted">Your bag is empty.</p><button className="btn-outline" onClick={()=>go('shop')}>EXPLORE COLLECTION</button></div>
+    :<div className="cart-layout">
+      <div className="cart-items">{cart.map(i=>{const prod=PRODUCTS.find(x=>x.id===i.id)||{};return <div key={i.key} className="cart-item">
+        <img src={i.img} alt={i.name}/>
+        <div className="cart-item-info"><h3>{i.name}</h3>
+          <span className="cart-meta">COLOUR: {i.colour.toUpperCase()}</span>
+          {prod.sku&&<span className="cart-meta">SKU {prod.sku}</span>}
+          <Qty i={i} cart={cart} setCart={setCart}/></div>
+        <div className="cart-item-side"><strong>{fmt(i.price*i.qty)}</strong>
+          <button className="remove" onClick={()=>setCart(cart.filter(x=>x.key!==i.key))}>Remove</button></div>
+      </div>})}</div>
+      <aside className="summary-box"><h4>ORDER SUMMARY</h4>
+        <div className="sum-row"><span>Subtotal</span><strong>{fmt(subtotal)}</strong></div>
+        <p className="muted small">Delivery charges are confirmed by our client care team when we call to verify your order, before anything is dispatched.</p>
+        <p className="muted small">Estimated delivery: Dhaka 24–48 hours · Nationwide 2–4 working days.</p>
+        <button className="btn-dark full" onClick={()=>go('checkout')}>PROCEED TO CHECKOUT</button>
+        <button className="btn-outline full" onClick={()=>go('shop')}>CONTINUE SHOPPING</button>
+        <p className="pay-line">Cash on Delivery · bKash · Nagad · Visa · Mastercard</p>
+      </aside>
+    </div>}
+  </main>
+}
+
+function CheckoutPage({cart,setCart,go}){
+  const [pay,setPay]=useState('cod')
+  const [placed,setPlaced]=useState(false)
+  const [form,setForm]=useState({name:'',phone:'',address:'',district:'',notes:''})
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0)
+  const methods=[
+    ['cod','Cash on Delivery','Pay the courier at your door'],
+    ['bkash','bKash','Send payment to our merchant number'],
+    ['nagad','Nagad','Send payment to our merchant number'],
+    ['card','Visa / Mastercard','Card payment confirmed by our team'],
+  ]
+  const set=(k,v)=>setForm(f=>({...f,[k]:v}))
+  if(placed)return <main className="section page-top"><div className="empty-page">
+    <p className="eyebrow">ORDER RECEIVED</p><h1 className="page-title">Thank you, {form.name.split(' ')[0]||'friend'}.</h1>
+    <p className="muted">Your order request has been received. Our client care team will call {form.phone} shortly to confirm your order, delivery charge{pay!=='cod'?' and payment details':''} before dispatch.</p>
+    <button className="btn-outline" onClick={()=>go('shop')}>CONTINUE SHOPPING</button></div></main>
+  if(cart.length===0)return <main className="section page-top"><div className="empty-page">
+    <p className="eyebrow">CHECKOUT</p><h1 className="page-title">Your bag is empty</h1>
+    <button className="btn-outline" onClick={()=>go('shop')}>EXPLORE COLLECTION</button></div></main>
+  return <main className="section page-top">
+    <p className="eyebrow">CHECKOUT</p><h1 className="page-title">Complete your order</h1>
+    <p className="muted checkout-sub">We only ask for what we need to deliver your order. <button className="inline-link" onClick={()=>go('cart')}>Edit your bag</button></p>
+    <form className="checkout-layout" onSubmit={e=>{e.preventDefault();setPlaced(true);setCart([]);window.scrollTo({top:0})}}>
+      <div className="checkout-form">
+        <h4 className="form-section">DELIVERY DETAILS</h4>
+        <div className="form-row">
+          <label>Full name<input required value={form.name} onChange={e=>set('name',e.target.value)}/></label>
+          <label>Mobile number<input required inputMode="tel" placeholder="01XXXXXXXXX" value={form.phone} onChange={e=>set('phone',e.target.value)}/></label>
+        </div>
+        <label>Delivery address<textarea required rows="3" placeholder="House, road, area" value={form.address} onChange={e=>set('address',e.target.value)}/></label>
+        <label>District / Area<input required placeholder="e.g. Dhaka — Gulshan" value={form.district} onChange={e=>set('district',e.target.value)}/></label>
+        <label>Order notes (optional)<textarea rows="2" placeholder="Delivery instructions, preferred call time, gift message." value={form.notes} onChange={e=>set('notes',e.target.value)}/></label>
+        <h4 className="form-section">PAYMENT METHOD</h4>
+        <div className="pay-grid">{methods.map(([id,label,sub])=>
+          <button type="button" key={id} className={'pay-card'+(pay===id?' sel':'')} onClick={()=>setPay(id)}><strong>{label}</strong><span>{sub}</span></button>)}</div>
+        {pay!=='cod'&&<p className="pay-callout">Place the order first. Our client care team will call you on the number above and share the payment details for {methods.find(m=>m[0]===pay)[1]}.</p>}
+      </div>
+      <aside className="summary-box"><h4>ORDER SUMMARY</h4>
+        {cart.map(i=><div key={i.key} className="sum-item"><img src={i.img} alt={i.name}/>
+          <div><strong>{i.name}</strong><span>{i.colour} · Qty {i.qty}</span></div><strong>{fmt(i.price*i.qty)}</strong></div>)}
+        <div className="sum-row total"><span>Subtotal</span><strong>{fmt(subtotal)}</strong></div>
+        <p className="muted small">Delivery charges are confirmed on your order call.</p>
+        <button type="submit" className="btn-dark full place-order">PLACE ORDER</button>
+        <p className="trust-line">Your details are used only to fulfil this order</p>
+        <p className="trust-line">Dhaka 24–48h · Nationwide 2–4 working days</p>
+      </aside>
+    </form>
+  </main>
 }
 
 function Footer({go}){
