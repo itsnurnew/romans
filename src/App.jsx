@@ -47,6 +47,7 @@ export default function App(){
   const [menuOpen,setMenuOpen]=useState(false)
   const [searchOpen,setSearchOpen]=useState(false)
   const [toast,setToast]=useState('')
+  const [quick,setQuick]=useState(null)
   const go=(page,extra={})=>{setRoute({page,...extra});setMenuOpen(false);window.scrollTo({top:0})}
   const addToBag=(p,colour=COLOURS[1].name,open=true)=>{
     setCart(c=>{const k=p.id+colour;const ex=c.find(i=>i.key===k);return ex?c.map(i=>i.key===k?{...i,qty:i.qty+1}:i):[...c,{key:k,id:p.id,name:p.name,price:p.price,img:p.img,colour,qty:1}]})
@@ -54,7 +55,7 @@ export default function App(){
   }
   const toggleWish=id=>setWish(w=>w.includes(id)?w.filter(x=>x!==id):[...w,id])
   const count=cart.reduce((s,i)=>s+i.qty,0)
-  const ctx={go,addToBag,wish,toggleWish}
+  const ctx={go,addToBag,wish,toggleWish,quickView:setQuick}
   return <div>
     <Header go={go} count={count} wishCount={wish.length} setCartOpen={setCartOpen} menuOpen={menuOpen} setMenuOpen={setMenuOpen} searchOpen={searchOpen} setSearchOpen={setSearchOpen}/>
     {route.page==='home'&&<Home {...ctx}/>}
@@ -65,6 +66,7 @@ export default function App(){
     <Footer go={go}/>
     <a className="wa-float" href="https://wa.me/8801711461528" target="_blank" rel="noreferrer" aria-label="WhatsApp">{I.wa}</a>
     {cartOpen&&<CartDrawer cart={cart} setCart={setCart} close={()=>setCartOpen(false)} go={go}/>}
+    {quick&&<QuickView p={quick} close={()=>setQuick(null)} go={go} addToBag={addToBag}/>}
     {toast&&<div className="toast">{toast}</div>}
   </div>
 }
@@ -91,14 +93,14 @@ function Header({go,count,wishCount,setCartOpen,menuOpen,setMenuOpen,searchOpen,
   </header>
 }
 
-function ProductCard({p,go,addToBag,wish,toggleWish}){
+function ProductCard({p,go,addToBag,wish,toggleWish,quickView}){
   const [colour,setColour]=useState(1)
   return <article className="card">
     <div className="card-img" onClick={()=>go('product',{id:p.id})}>
       <img src={p.img} alt={p.name}/>
       {p.badge&&<span className="card-badge">{p.badge}</span>}
       <button className="wish-btn" onClick={e=>{e.stopPropagation();toggleWish(p.id)}} aria-label="Wishlist">{I.heart(wish.includes(p.id))}</button>
-      <div className="quick-view">{I.eye}<span>QUICK VIEW</span></div>
+      <div className="quick-view" onClick={e=>{e.stopPropagation();quickView(p)}}>{I.eye}<span>QUICK VIEW</span></div>
     </div>
     <h3 onClick={()=>go('product',{id:p.id})}>{p.name}</h3>
     <p className="card-cat">{p.category}</p>
@@ -106,6 +108,30 @@ function ProductCard({p,go,addToBag,wish,toggleWish}){
     <div className="swatches">{COLOURS.map((c,i)=><button key={c.name} title={c.name} className={'swatch'+(colour===i?' sel':'')} style={{background:c.hex}} onClick={()=>setColour(i)}/>)}<span>3 colours</span></div>
     <button className="btn-outline full" onClick={()=>addToBag(p,COLOURS[colour].name)}>ADD TO BAG</button>
   </article>
+}
+
+function QuickView({p,close,go,addToBag}){
+  const [colour,setColour]=useState(1)
+  useEffect(()=>{
+    const onKey=e=>{if(e.key==='Escape')close()}
+    document.addEventListener('keydown',onKey)
+    document.body.style.overflow='hidden'
+    return ()=>{document.removeEventListener('keydown',onKey);document.body.style.overflow=''}
+  },[close])
+  return <div className="qv-backdrop" onClick={close}>
+    <div className="qv-modal" role="dialog" aria-label={p.name} onClick={e=>e.stopPropagation()}>
+      <div className="qv-img"><img src={p.img} alt={p.name}/></div>
+      <div className="qv-body">
+        <button className="qv-close" onClick={close} aria-label="Close">{I.x}</button>
+        <p className="qv-cat">{p.category}</p>
+        <h3 className="qv-title">{p.name}</h3>
+        <p className="qv-desc">{p.desc} {p.details}</p>
+        <div className="qv-swatches">{COLOURS.map((c,i)=><button key={c.name} title={c.name} aria-label={c.name} className={'qv-swatch'+(colour===i?' sel':'')} style={{background:c.hex}} onClick={()=>setColour(i)}/>)}</div>
+        <button className="qv-add" onClick={()=>{close();addToBag(p,COLOURS[colour].name)}}>ADD TO BAG</button>
+        <button className="qv-details" onClick={()=>{close();go('product',{id:p.id})}}>View full details</button>
+      </div>
+    </div>
+  </div>
 }
 
 function SectionHead({eyebrow,title,link,onLink,light}){
@@ -175,7 +201,7 @@ function Home(ctx){
   </main>
 }
 
-function Shop({go,addToBag,wish,toggleWish,init}){
+function Shop({go,addToBag,wish,toggleWish,quickView,init}){
   const [category,setCategory]=useState(init.category||'All')
   const [gender,setGender]=useState(init.gender||'all')
   const [sort,setSort]=useState('featured')
@@ -202,11 +228,11 @@ function Shop({go,addToBag,wish,toggleWish,init}){
       <div className="chips">{[['all','All'],['men','Men'],['women','Women']].map(([v,l])=><button key={v} className={'chip'+(gender===v?' sel':'')} onClick={()=>setGender(v)}>{l}</button>)}</div>
     </div>}
     {list.length===0?<p className="empty">No pieces match your search yet. <button className="text-link" onClick={()=>{setCategory('All');setGender('all');go('shop')}}>View all</button></p>
-    :<div className="prod-grid three">{list.map(p=><ProductCard key={p.id} p={p} go={go} addToBag={addToBag} wish={wish} toggleWish={toggleWish}/>)}</div>}
+    :<div className="prod-grid three">{list.map(p=><ProductCard key={p.id} p={p} go={go} addToBag={addToBag} wish={wish} toggleWish={toggleWish} quickView={quickView}/>)}</div>}
   </main>
 }
 
-function Product({id,go,addToBag,wish,toggleWish}){
+function Product({id,go,addToBag,wish,toggleWish,quickView}){
   const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0]
   const gallery=[p.img,'images/craft-detail.jpg','images/craft-workshop.jpg']
   const [idx,setIdx]=useState(0)
@@ -261,7 +287,7 @@ function Product({id,go,addToBag,wish,toggleWish}){
     <section className="reviews"><h2>Reviews</h2><p className="muted">No verified reviews yet.</p>
       <button className="btn-outline">SHARE YOUR EXPERIENCE</button></section>
     <section className="related"><h2>You may also consider</h2>
-      <div className="prod-grid three">{related.map(r=><ProductCard key={r.id} p={r} go={go} addToBag={addToBag} wish={wish} toggleWish={toggleWish}/>)}</div></section>
+      <div className="prod-grid three">{related.map(r=><ProductCard key={r.id} p={r} go={go} addToBag={addToBag} wish={wish} toggleWish={toggleWish} quickView={quickView}/>)}</div></section>
     <div className="sticky-buy"><div><strong>{p.name}</strong><span>{fmt(p.price)}</span></div>
       <button className="btn-cognac" onClick={()=>addToBag(p,COLOURS[colour].name)}>BUY NOW</button></div>
   </main>
