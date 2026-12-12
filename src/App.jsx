@@ -6,20 +6,20 @@ const COLOURS = [
   { name: 'Sand Beige', hex: '#CBB59A' },
 ]
 const PRODUCTS = [
-  { id:1, sku:'RM-TOT-001', name:'Atelier Laptop Tote', category:'Laptop Totes', gender:'women', price:18500, badge:'FLAGSHIP', img:'images/prod-tote.jpg', desc:'A structured carry for the working day, cut from full-grain leather and finished by hand.', details:'Padded 15-inch laptop sleeve, interior zip pocket, magnetic closure and detachable shoulder strap.' },
-  { id:2, sku:'RM-CRO-002', name:'Meridian Crossbody', category:'Crossbody & Slings', gender:'women', price:9800, badge:'BEST SELLER', img:'images/prod-crossbody.jpg', desc:'Compact, considered, and made to move with you from morning to evening.', details:'Adjustable strap, two compartments, solid brass hardware and a suede-lined interior.' },
-  { id:3, sku:'RM-BPK-003', name:'Sovereign Executive Backpack', category:'Executive Backpacks', gender:'men', price:21900, badge:'NEW', img:'images/prod-backpack.jpg', desc:'Boardroom structure with the ease of a backpack, in enduring full-grain leather.', details:'Padded 16-inch laptop compartment, organiser panel, trolley sleeve and reinforced base.' },
-  { id:4, sku:'RM-CLU-004', name:'Nocturne Evening Clutch', category:'Evening Clutches', gender:'women', price:7400, badge:'', img:'images/cat-clutch.jpg', desc:'An evening essential with a sculpted silhouette and a quiet gleam of brass.', details:'Detachable chain strap, card slots inside and a soft microfibre lining.' },
-  { id:5, sku:'RM-WAL-005', name:'Heritage Bifold Wallet', category:'Wallets', gender:'men', price:4500, badge:'BEST SELLER', img:'images/prod-wallet.jpg', desc:'Eight cards, folded notes, nothing more. A wallet reduced to its essentials.', details:'Eight card slots, two note sleeves and RFID-shielding lining.' },
-  { id:6, sku:'RM-CRD-006', name:'Slim Card Holder', category:'Accessories', gender:'unisex', price:2900, badge:'', img:'images/prod-cardholder.jpg', desc:'Six cards in a silhouette that disappears into a jacket pocket.', details:'Six card slots with a centre slip pocket, edge-painted by hand.' },
-  { id:7, sku:'RM-BLT-007', name:'Classic Leather Belt', category:'Accessories', gender:'men', price:3800, badge:'', img:'images/prod-belt.jpg', desc:'A single strap of full-grain leather with a solid brass buckle.', details:'35mm strap, five adjustment holes and a brushed brass buckle.' },
-  { id:8, sku:'RM-DUF-008', name:'Voyager Duffel', category:'Executive Backpacks', gender:'men', price:24500, badge:'FLAGSHIP', img:'images/prod-duffel.jpg', desc:'A weekend bag built for decades of departures, in rich cognac leather.', details:'45-litre capacity, shoe compartment, detachable shoulder strap and brass feet.' },
+  { id:1, sku:'RM-TOT-001', name:'Atelier Laptop Tote', category:'Laptop Totes', gender:'women', price:18500, badge:'FLAGSHIP', img:'images/products/prod-tote.jpg', desc:'A structured carry for the working day, cut from full-grain leather and finished by hand.', details:'Padded 15-inch laptop sleeve, interior zip pocket, magnetic closure and detachable shoulder strap.' },
+  { id:2, sku:'RM-CRO-002', name:'Meridian Crossbody', category:'Crossbody & Slings', gender:'women', price:9800, badge:'BEST SELLER', img:'images/products/prod-crossbody.jpg', desc:'Compact, considered, and made to move with you from morning to evening.', details:'Adjustable strap, two compartments, solid brass hardware and a suede-lined interior.' },
+  { id:3, sku:'RM-BPK-003', name:'Sovereign Executive Backpack', category:'Executive Backpacks', gender:'men', price:21900, badge:'NEW', img:'images/products/prod-backpack.jpg', desc:'Boardroom structure with the ease of a backpack, in enduring full-grain leather.', details:'Padded 16-inch laptop compartment, organiser panel, trolley sleeve and reinforced base.' },
+  { id:4, sku:'RM-CLU-004', name:'Nocturne Evening Clutch', category:'Evening Clutches', gender:'women', price:7400, badge:'', img:'images/categories/cat-clutch.jpg', desc:'An evening essential with a sculpted silhouette and a quiet gleam of brass.', details:'Detachable chain strap, card slots inside and a soft microfibre lining.' },
+  { id:5, sku:'RM-WAL-005', name:'Heritage Bifold Wallet', category:'Wallets', gender:'men', price:4500, badge:'BEST SELLER', img:'images/products/prod-wallet.jpg', desc:'Eight cards, folded notes, nothing more. A wallet reduced to its essentials.', details:'Eight card slots, two note sleeves and RFID-shielding lining.' },
+  { id:6, sku:'RM-CRD-006', name:'Slim Card Holder', category:'Accessories', gender:'unisex', price:2900, badge:'', img:'images/products/prod-cardholder.jpg', desc:'Six cards in a silhouette that disappears into a jacket pocket.', details:'Six card slots with a centre slip pocket, edge-painted by hand.' },
+  { id:7, sku:'RM-BLT-007', name:'Classic Leather Belt', category:'Accessories', gender:'men', price:3800, badge:'', img:'images/products/prod-belt.jpg', desc:'A single strap of full-grain leather with a solid brass buckle.', details:'35mm strap, five adjustment holes and a brushed brass buckle.' },
+  { id:8, sku:'RM-DUF-008', name:'Voyager Duffel', category:'Executive Backpacks', gender:'men', price:24500, badge:'FLAGSHIP', img:'images/products/prod-duffel.jpg', desc:'A weekend bag built for decades of departures, in rich cognac leather.', details:'45-litre capacity, shoe compartment, detachable shoulder strap and brass feet.' },
 ]
 const CATEGORIES = [
-  { name:'Laptop Totes', img:'images/cat-tote.jpg' },
-  { name:'Executive Backpacks', img:'images/cat-backpack.jpg' },
-  { name:'Crossbody & Slings', img:'images/cat-crossbody.jpg' },
-  { name:'Evening Clutches', img:'images/cat-clutch.jpg' },
+  { name:'Laptop Totes', img:'images/categories/cat-tote.jpg' },
+  { name:'Executive Backpacks', img:'images/categories/cat-backpack.jpg' },
+  { name:'Crossbody & Slings', img:'images/categories/cat-crossbody.jpg' },
+  { name:'Evening Clutches', img:'images/categories/cat-clutch.jpg' },
 ]
 const fmt = n => '৳ ' + n.toLocaleString('en-IN')
 
@@ -87,7 +87,7 @@ function Header({go,count,wishCount,setCartOpen,menuOpen,setMenuOpen,searchOpen,
   return <header className="header">
     <div className="header-inner">
       <button className="icon-btn burger" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Menu" aria-expanded={menuOpen} aria-controls="mobile-menu">{I.menu}</button>
-      <button className="logo" onClick={()=>go('home')}><img src="images/romans_logo_1.png" alt="ROMANS"/></button>
+      <button className="logo" onClick={()=>go('home')}><img src="images/brand/romans_logo_1.png" alt="ROMANS"/></button>
       <nav className="nav">{links.map(([l,p,e])=><button key={l} onClick={()=>go(p,e||{})}>{l}</button>)}</nav>
       <div className="header-icons">
         <button className="icon-btn" onClick={()=>setSearchOpen(!searchOpen)} aria-label="Search">{I.search}</button>
@@ -103,7 +103,7 @@ function Header({go,count,wishCount,setCartOpen,menuOpen,setMenuOpen,searchOpen,
       <div className="menu-scrim" onClick={()=>setMenuOpen(false)}/>
       <aside className="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
         <div className="menu-head">
-          <img className="menu-logo" src="images/romans_logo_1.png" alt="ROMANS"/>
+          <img className="menu-logo" src="images/brand/romans_logo_1.png" alt="ROMANS"/>
           <button className="icon-btn menu-close" onClick={()=>setMenuOpen(false)} aria-label="Close menu">{I.x}</button>
         </div>
         <nav className="menu-nav">
@@ -180,7 +180,7 @@ function Home(ctx){
   ]
   return <main>
     <section className="hero">
-      <img src="images/hero.jpg" alt="ROMANS premium leather tote"/>
+      <img src="images/hero/hero.jpg" alt="ROMANS premium leather tote"/>
       <div className="hero-lockup"><h1>ROMANS</h1><p>DEFINING ELEGANCE</p></div>
       <button className="btn-outline hero-cta" onClick={()=>go('shop')}>EXPLORE COLLECTION</button>
     </section>
@@ -196,7 +196,7 @@ function Home(ctx){
       <div className="prod-grid three">{featured.map(p=><ProductCard key={p.id} p={p} {...ctx}/>)}</div>
     </section>
     <section className="split">
-      <div className="split-img"><img src="images/for-him.jpg" alt="ROMANS for him"/></div>
+      <div className="split-img"><img src="images/hero/for-him.jpg" alt="ROMANS for him"/></div>
       <div className="split-text"><p className="eyebrow">FOR HIM</p><h2>Built for the boardroom.</h2>
         <p>Structured silhouettes in full-grain leather, made for the working week and everything after it. Laptop-ready interiors, solid brass hardware, and a finish that deepens with every year of use.</p>
         <button className="btn-outline" onClick={()=>go('shop',{gender:'men'})}>EXPLORE MEN'S</button></div>
@@ -205,7 +205,7 @@ function Home(ctx){
       <div className="split-text"><p className="eyebrow">FOR HER</p><h2>Grace, carried daily.</h2>
         <p>Totes, crossbodies and clutches that move effortlessly from desk to dinner. Each piece is cut, stitched and edge-finished by hand in our Dhaka atelier.</p>
         <button className="btn-outline" onClick={()=>go('shop',{gender:'women'})}>EXPLORE WOMEN'S</button></div>
-      <div className="split-img"><img src="images/for-her.jpg" alt="ROMANS for her"/></div>
+      <div className="split-img"><img src="images/hero/for-her.jpg" alt="ROMANS for her"/></div>
     </section>
     <section className="atelier">
       <div className="atelier-text"><p className="eyebrow gold">THE ATELIER</p>
@@ -213,8 +213,8 @@ function Home(ctx){
         <p>Every ROMANS piece begins as a single hide of full-grain leather, selected for its grain and character. Our artisans cut, skive, saddle-stitch and burnish each edge by hand, so no two pieces are ever exactly alike, and each one ages beautifully.</p>
         <button className="btn-ivory" onClick={()=>go('story')}>OUR STORY</button></div>
       <div className="atelier-imgs">
-        <img className="a1" src="images/craft-workshop.jpg" alt="Leather artisan at work"/>
-        <img className="a2" src="images/craft-detail.jpg" alt="Hand stitching detail"/>
+        <img className="a1" src="images/craft/craft-workshop.jpg" alt="Leather artisan at work"/>
+        <img className="a2" src="images/craft/craft-detail.jpg" alt="Hand stitching detail"/>
       </div>
     </section>
     <section className="section light essentials">
@@ -222,8 +222,8 @@ function Home(ctx){
         <p>Wallets, card holders and belts in the same full-grain leather as our bags. The quiet essentials, made properly.</p>
         <button className="text-link" onClick={()=>go('shop',{category:'Wallets'})}>VIEW COLLECTION →</button></div>
       <div className="ess-imgs">
-        <img src="images/prod-wallet.jpg" alt="Heritage bifold wallet"/>
-        <img src="images/prod-cardholder.jpg" alt="Slim card holder"/>
+        <img src="images/products/prod-wallet.jpg" alt="Heritage bifold wallet"/>
+        <img src="images/products/prod-cardholder.jpg" alt="Slim card holder"/>
       </div>
     </section>
   </main>
@@ -262,7 +262,7 @@ function Shop({go,addToBag,wish,toggleWish,quickView,init}){
 
 function Product({id,go,addToBag,wish,toggleWish,quickView}){
   const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0]
-  const gallery=[p.img,'images/craft-detail.jpg','images/craft-workshop.jpg']
+  const gallery=[p.img,'images/craft/craft-detail.jpg','images/craft/craft-workshop.jpg']
   const [idx,setIdx]=useState(0)
   const [colour,setColour]=useState(1)
   const [openAcc,setOpenAcc]=useState(0)
@@ -306,9 +306,9 @@ function Product({id,go,addToBag,wish,toggleWish,quickView}){
           <div>{I.shield}<span>Secure payment</span></div>
           <div>{I.gem}<span>1-year warranty</span></div>
         </div>
-        <div className="accordions">{accs.map(([t,b],i)=><div key={t} className="acc">
-          <button onClick={()=>setOpenAcc(openAcc===i?-1:i)}>{t}<span>{openAcc===i?'−':'+'}</span></button>
-          {openAcc===i&&<p>{b}</p>}
+        <div className="accordions">{accs.map(([t,b],i)=><div key={t} className={'acc'+(openAcc===i?' open':'')}>
+          <button aria-expanded={openAcc===i} onClick={()=>setOpenAcc(openAcc===i?-1:i)}>{t}<span className="acc-icon" aria-hidden="true">+</span></button>
+          <div className="acc-body"><div className="acc-inner"><p>{b}</p></div></div>
         </div>)}</div>
       </div>
     </div>
@@ -332,7 +332,7 @@ function Story({go}){
         <p>Each hide is inspected by hand before a single cut is made. Panels are skived, edges painted in layers, and seams saddle-stitched with waxed thread, a technique that cannot unravel the way machine stitching can.</p>
         <p>The result is a piece that softens, darkens and gains character with use. A patina that belongs to you alone.</p>
         <button className="btn-ivory" onClick={()=>go('shop')}>EXPLORE THE COLLECTION</button></div>
-      <div className="atelier-imgs"><img className="a1" src="images/craft-workshop.jpg" alt="Artisan"/><img className="a2" src="images/craft-detail.jpg" alt="Detail"/></div>
+      <div className="atelier-imgs"><img className="a1" src="images/craft/craft-workshop.jpg" alt="Artisan"/><img className="a2" src="images/craft/craft-detail.jpg" alt="Detail"/></div>
     </section>
     <section className="section light"><SectionHead eyebrow="OUR PROMISE" title="Considered forms, enduring materials."/>
       <p className="lead">Authentic full-grain leather, a one-year craftsmanship warranty on every piece, and delivery to all 64 districts of Bangladesh with cash on delivery. That is the ROMANS standard.</p>
@@ -475,7 +475,7 @@ function CheckoutPage({cart,setCart,go}){
 function Footer({go}){
   return <footer className="footer">
     <div className="footer-grid">
-      <div><img className="footer-logo" src="images/romans_logo_1.png" alt="ROMANS"/>
+      <div><img className="footer-logo" src="images/brand/romans_logo_1.png" alt="ROMANS"/>
         <p>Premium full-grain leather goods, handcrafted in Dhaka. Defining elegance, one piece at a time.</p>
         <div className="socials"><a href="#" aria-label="Instagram">{I.ig}</a><a href="#" aria-label="Facebook">{I.fb}</a></div></div>
       <div><h4>SHOP</h4>{[['Men',{gender:'men'}],['Women',{gender:'women'}],['Bags',{category:'Laptop Totes'}],['Wallets',{category:'Wallets'}],['Accessories',{category:'Accessories'}]].map(([l,e])=><button key={l} onClick={()=>go('shop',e)}>{l}</button>)}</div>
@@ -483,6 +483,6 @@ function Footer({go}){
       <div><h4>ABOUT</h4><button onClick={()=>go('story')}>Our Story</button><button onClick={()=>go('story')}>Craftsmanship</button>
         <p className="footer-contact">+88 01711461528<br/>info@dhaka-bd.org<br/>Dhaka, Bangladesh</p></div>
     </div>
-    <div className="footer-bar"><span>© 2026 ROMANS</span><span>Privacy · Terms &amp; Conditions</span><span>Cash on Delivery · bKash · Nagad · Visa · Mastercard</span></div>
+    <div className="footer-bar"><span>© 2026 ROMANS</span><span>Privacy · Terms &amp; Conditions</span><span>Cash on Delivery · bKash · Nagad · Visa · Mastercard</span><span>Design &amp; developed by <a className="footer-credit" href="https://dhaka-bd.org" target="_blank" rel="noreferrer">dhaka-bd.org</a></span></div>
   </footer>
 }
