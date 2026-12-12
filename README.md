@@ -21,5 +21,25 @@ npm run build
 - `public/images/craft/` — atelier / craftsmanship imagery
 - `public/images/brand/` — ROMANS logos
 
-Image paths in code are relative (`images/...`) because the site is served from a
-GitHub Pages subpath with Vite `base: './'`. Keep them relative.
+Image paths go through `asset()` in `src/assets.js` (see Image base URL below);
+the default base stays relative (`./`) for the GitHub Pages subpath.
+
+## Image base URL (one place to change)
+
+Every image path in code goes through `asset()` from `src/assets.js`,
+written relative to `public/` — e.g. `asset('images/products/prod-tote.jpg')`.
+Images live in organized folders under `public/images/`
+(products, categories, hero, craft, brand).
+
+To serve all images from another host/CDN, set one env var and rebuild:
+
+```bash
+# .env
+VITE_ASSET_BASE=https://cdn.example.com/assets
+```
+
+The folder structure under that base must mirror `public/`
+(`images/products/...`, `images/brand/...`). Without the env var, the base
+is Vite's `BASE_URL` (`./`), keeping paths relative for the GitHub Pages
+`/romans/` subpath. The favicon in `index.html` uses `%BASE_URL%` for the
+same reason.
