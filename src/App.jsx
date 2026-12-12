@@ -76,9 +76,17 @@ export default function App(){
 function Header({go,count,wishCount,setCartOpen,menuOpen,setMenuOpen,searchOpen,setSearchOpen}){
   const [q,setQ]=useState('')
   const links=[['HOME','home'],['SHOP','shop'],['MEN','shop',{gender:'men'}],['WOMEN','shop',{gender:'women'}],['COLLECTIONS','shop'],['OUR STORY','story'],['CONTACT','contact']]
+  useEffect(()=>{
+    if(!menuOpen)return
+    const prev=document.body.style.overflow
+    document.body.style.overflow='hidden'
+    const onKey=e=>{if(e.key==='Escape')setMenuOpen(false)}
+    document.addEventListener('keydown',onKey)
+    return ()=>{document.body.style.overflow=prev;document.removeEventListener('keydown',onKey)}
+  },[menuOpen,setMenuOpen])
   return <header className="header">
     <div className="header-inner">
-      <button className="icon-btn burger" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Menu">{menuOpen?I.x:I.menu}</button>
+      <button className="icon-btn burger" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Menu" aria-expanded={menuOpen} aria-controls="mobile-menu">{I.menu}</button>
       <button className="logo" onClick={()=>go('home')}><img src="images/romans_logo_1.png" alt="ROMANS"/></button>
       <nav className="nav">{links.map(([l,p,e])=><button key={l} onClick={()=>go(p,e||{})}>{l}</button>)}</nav>
       <div className="header-icons">
@@ -91,7 +99,25 @@ function Header({go,count,wishCount,setCartOpen,menuOpen,setMenuOpen,searchOpen,
       <input autoFocus value={q} onChange={e=>setQ(e.target.value)} placeholder="Search totes, clutches, backpacks…"/>
       <button type="submit">SEARCH</button>
     </form>}
-    {menuOpen&&<div className="mobile-menu">{links.map(([l,p,e])=><button key={l} onClick={()=>go(p,e||{})}>{l}</button>)}</div>}
+    <div className={'menu-wrap'+(menuOpen?' open':'')} aria-hidden={!menuOpen}>
+      <div className="menu-scrim" onClick={()=>setMenuOpen(false)}/>
+      <aside className="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+        <div className="menu-head">
+          <img className="menu-logo" src="images/romans_logo_1.png" alt="ROMANS"/>
+          <button className="icon-btn menu-close" onClick={()=>setMenuOpen(false)} aria-label="Close menu">{I.x}</button>
+        </div>
+        <nav className="menu-nav">
+          {links.map(([l,p,e])=><button key={l} onClick={()=>go(p,e||{})}>{l}</button>)}
+          <button className="menu-extra" onClick={()=>{setMenuOpen(false);setSearchOpen(true)}}>{I.search}<span>SEARCH</span></button>
+          <button className="menu-extra" onClick={()=>go('shop')}>{I.heart(wishCount>0)}<span>WISHLIST{wishCount>0?' ('+wishCount+')':''}</span></button>
+          <a className="menu-phone" href="tel:+8801711461528">+880 1711-461528</a>
+        </nav>
+        <div className="menu-foot">
+          <p>Premium full-grain leather goods, handcrafted in Dhaka.</p>
+          <span>© 2026 ROMANS</span>
+        </div>
+      </aside>
+    </div>
   </header>
 }
 
